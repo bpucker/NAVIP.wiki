@@ -2,8 +2,8 @@
 
 ## NAVIP has three existing modules
 
-1) VCF preprocessing, 
-2) the NAVIP main program, \
+1) VCF preprocessing,\
+2) the NAVIP main program,\
 3) and one simple first analysis of the created data.
 
 
@@ -12,7 +12,8 @@ The module shortcuts are "pre","main" and "sfa".
 
 VCF preprocessing needs two more arguments:
 
- "--invcf <path_with_file>" and "--outpath <path_to_folder>" 
+ "--invcf <path_with_file>" and \
+"--outpath <path_to_folder>" 
 
 Please be aware, that no new folder will be created. 
 
@@ -28,7 +29,9 @@ The best possible output will be available, when the VCF file is 'corrected' by 
 
 The SFA module needs three arguments:
 
-"--innavipvcf <path_with_file>","--innavipfasta <path_with_file>" and "--outpath <path_to_folder>"
+"--innavipvcf <path_with_file>",\
+"--innavipfasta <path_with_file>" and \
+"--outpath <path_to_folder>"
 
 
 ## Examples
