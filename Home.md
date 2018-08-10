@@ -18,7 +18,10 @@ Please be aware, that no new folder will be created.
 
 The NAVIP main program needs four arguments:
 
-"--invcf <path_with_file>", "--ingff <path_with_file>", "--infasta <path_with_file>" and "--outpath <path_to_folder>"
+"--invcf <path_with_file>",
+"--ingff <path_with_file>",
+"--infasta <path_with_file>" and
+"--outpath <path_to_folder>"
 
 The best possible output will be available, when the VCF file is 'corrected' by the preprozessing. However, NAVIP will still be able to deal with most of the 'normal' VCF data and will do its best.
 
