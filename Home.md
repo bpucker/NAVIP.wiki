@@ -30,8 +30,9 @@ The best possible output will be available, when the VCF file is 'corrected' by 
 The SFA module needs three arguments:
 
 "--innavipvcf <path_with_file>",\
-"--innavipfasta <path_with_file>" and \
+"--bpr <number_for_basepair_range>" and \
 "--outpath <path_to_folder>"
+Optional: "--ecc" without any parameter.
 
 
 ## Examples
@@ -58,5 +59,6 @@ The SFA module needs three arguments:
 "python3 navip.py \
 --mode sfa \
 --innavipvcf /.../All_VCF.vcf \
---innavipfasta /.../all_transcripts_data.fa \
+--bpr 50 \
+--ecc \
 --outpath /.../SFA_Output/"
