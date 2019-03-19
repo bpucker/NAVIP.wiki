@@ -31,7 +31,7 @@ The SFA module needs three arguments:
 
 "--innavipvcf <path_with_file>",\
 "--bpr <number_for_basepair_range>" and \
-"--outpath <path_to_folder>"
+"--outpath <path_to_folder>" \
 Optional: "--ecc" without any parameter.
 
 
@@ -60,5 +60,4 @@ Optional: "--ecc" without any parameter.
 --mode sfa \
 --innavipvcf /.../All_VCF.vcf \
 --bpr 50 \
---ecc \
 --outpath /.../SFA_Output/"
