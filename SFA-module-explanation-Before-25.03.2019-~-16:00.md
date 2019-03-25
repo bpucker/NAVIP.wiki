@@ -1,5 +1,5 @@
 # Existing simple first analysis and/or statistics
-It is always good to have some simple overview over the new data. That is the simple motivation, which lead to the creation of this module. It is planed to improve and expand this module.
+It is always good to have some simple overview over the new data. That is the simple motivation, which led to the creation of this module. It is planed to improve and expand this module.
 
 ## Compensating InDel analysis.
 While searching for valid names, compensating InDels are sometimes shortened to cInDels or compInDels.
