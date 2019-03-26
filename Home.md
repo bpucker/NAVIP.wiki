@@ -27,12 +27,13 @@ The NAVIP main program needs four arguments:
 
 The best possible output will be available, when the VCF file is 'corrected' by the preprozessing. However, NAVIP will still be able to deal with most of the 'normal' VCF data and will do its best.
 
-The SFA module needs three arguments:
+The SFA module needs two arguments:
 
-"--innavipvcf <path_with_file>",\
-"--bpr <number_for_basepair_range>" and \
+"--innavipvcf <path_with_file>" and\
 "--outpath <path_to_folder>" \
-Optional: "--ecc" without any parameter.
+Optional: \
+"--ecc" without any parameter. \
+"--format <formats>"\
 
 
 ## Examples
@@ -59,5 +60,5 @@ Optional: "--ecc" without any parameter.
 "python3 navip.py \
 --mode sfa \
 --innavipvcf /.../All_VCF.vcf \
---bpr 50 \
---outpath /.../SFA_Output/"
+--outpath /.../SFA_Output/ \
+--format pdf,svg,png"
