@@ -33,7 +33,7 @@ The SFA module needs two arguments:
 "--outpath <path_to_folder>" \
 Optional: \
 "--ecc" without any parameter. \
-"--format \<formats\>"\
+"--format \<formats\>" with png,pdf,ps,eps and svg as possible formats. The default is pdf.
 
 
 ## Examples
