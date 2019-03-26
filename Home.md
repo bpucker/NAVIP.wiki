@@ -33,7 +33,7 @@ The SFA module needs two arguments:
 "--outpath <path_to_folder>" \
 Optional: \
 "--ecc" without any parameter. \
-"--format <formats>"\
+"--format \<formats\>"\
 
 
 ## Examples
