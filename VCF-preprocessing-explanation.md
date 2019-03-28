@@ -1,18 +1,15 @@
 # Warning and additional information
-This module is not a quality control mechanism but necessary to remove conflicting data. (18.03.2019)
-There is a plan for the future to maybe implement more quality related features, but at the moment a deletion with a quality score of 1 can be the reason for rejecting multiple substitutions with a high quality score.
-On the other hand, you can use this module after quality control mechanism.
-Read the section "Changes and filter mechanics" for related information.
+This module is not a quality control mechanism, but necessary to remove conflicting data. Currently, entries are ranked by position to keep upstream variant and to drop downstream variants if their position overlap with any upstream variants. In theory, large InDels could cause the omission of following SNVs. Read the section "Changes and filter mechanics" for detailed information.
 
 # Purpose
-The purpose of the "VCF preprocessing" module is to correct and simplifier the VCF input file. To this point there were always some conflicting data in the files which will lead to false prediction or program failure. If you're having error messages linked to IndexError, be sure you used the output data from this module. 
+The purpose of the "VCF preprocessing" module is to correct and simplify the VCF input file. Conflicting data in the input VCF file could lead to false prediction or program failure.
 
 # Output
-The file will be split into two new VCF files, one for each allele. When the organism has polyploid entrys, you might run the preprocess again. The files will be named 'first.vcf' and 'second.vcf'. There is a high chance the names will be changed in the future. There will be an additional logfile, which lists every removed entry and the reason for its doom. Because of the format of the vcf-files position changes can occur while dissolving complex data lines. More to this topic in the section "Changes and filter mechanics"
+The file will be split into two new VCF files, one for each allele. When the organism has polyploid entrys, you might run the preprocessing module several times. The files will be named 'first.vcf' and 'second.vcf'. An additional logfile is generated, which lists every discarded entry and the reason for the removal. Position changes can occur while dissolving complex data lines due to conventions of the VCF format. Please see "Changes and filter mechanics" for details.
 
 # Changes and filter mechanics
-There are two main steps while filtering the VCF-file: <br>
-Dissolving complex lines, the resulting position changes and splitting of allele entrys for two new files is the first step. The second step is removing all conflicting data-lines.
+There are two main steps while filtering the VCF file: <br>
+Dissolving complex lines, the resulting position changes and splitting of allele entries into two new files is the first step. The second step is removing all conflicting lines.
 ## Dissolving and splitting
 Entrys like:<br>
 20 1234567 microsat1 GTC G,GTCT<br>
