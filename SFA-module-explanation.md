@@ -1,8 +1,8 @@
-# Existing simple first analysis and/or statistics
+# Simple First Analysis (SFA) and/or statistics
 It is always good to have some simple overview over the new data. That is the simple motivation, which led to the creation of this module. It is planed to improve and expand this module.
 
-## Compensating InDel analysis.
-While searching for valid names, compensating InDels are sometimes shortened to cInDels or compInDels. A cInDel event is in here the combination of two or more InDels, which combined, will compensate the frameshift.
+## Compensating InDel (cInDel) analysis.
+A cInDel event is the combination of two or more InDels, which combined, will compensate the frameshift(s) they cause by independent occurrence..
 
 ### Idea and motivation
 Insertions and deletions destroying sometimes the protein through a frameshift. But there are cases, in which the frameshift will be compensated through a second or third frameshift. This extension has the only goal to find and analyze this cases.
