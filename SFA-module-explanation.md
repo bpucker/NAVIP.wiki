@@ -1,21 +1,17 @@
 # Simple First Analysis (SFA) and/or statistics
-It is always good to have some simple overview over the new data. That is the simple motivation, which led to the creation of this module. It is planed to improve and expand this module.
+This module provides a brief overview on the new functional impact predictions. Additions to this module are planned to allow the automated generation of publication quality figures.
 
 ## Compensating InDel (cInDel) analysis.
-A cInDel event is the combination of two or more InDels, which combined, will compensate the frameshift(s) they cause by independent occurrence..
+A cInDel event is the combination of two or more InDels, which compensate the frameshift(s) caused by each other. Since stop codons could by chance after the first frameshift, the distance between compensating frameshifts is often very short.
 
-### Idea and motivation
-Insertions and deletions destroying sometimes the protein through a frameshift. But there are cases, in which the frameshift will be compensated through a second or third frameshift. This extension has the only goal to find and analyze this cases.
 
 ### Input
-This module can be used with the normal navip.py with the --sfa option.
-It needs the vcf-file, produced by NAVIP because of the NAV1 Information inside the INFO column. 
-The out path to an existing folder will be used to create the output files.
-The option --format defines which of the image formats png,pdf,ps,eps or svg will be used. The string after --format will be handled like a comma seperated list and will create an image file for every type of format. 
-There exist the optional option --ecc as well. It disables the mod operation while searching for cIndels. It was first a bug, but is now a feature: Without the mod operation the only cInDels found will be compensated through the opposite: Insertions with Deletions and Deletions with Insertions.
+This module can be started with navip.py through the --sfa option. It needs the VCF file produced by NAVIP to access the NAV1 information inside the INFO column. The out path to an existing folder will be used to place all output files in a single directory.
+The option --format defines which of the image formats (PNG, PDF, PS, EPS, or SVG) will be used. The string after --format will be handled like a comma separated list and generates an image file for each specified format.
+The option --ecc disables the modulo operation while searching for cIndels. Without the modulo operation in place the only cInDels found will be compensated through the opposite: insertions compensated by deletions and deletions compensated by insertions, respectively.
 
 ### Output
-Every run will produce at least eigth output files (2019-03-25). There exist a low chance for more files in the future. They are named like this without the --ecc option:<br>
+Every run will produce at least eight output files (2019-03-25). Without using the --ecc option, files will be named like this:<br>
 transcripts_isoform_cInDels.svg<br> \#image
 transcripts_isoform_cInDels.txt<br>
 transcripts_isoform_cInDels_TIDs.txt<br>
@@ -25,7 +21,7 @@ transcripts_unique_cInDels.svg<br> \# image
 transcripts_unique_cInDels.txt<br>
 transcripts_unique_cInDels_TIDs.txt<br>
 
-The possibility for genes to have many transcripts/isoforms led to a higher number of cases for cInDel events. This is the reason for splitting a part of the output into "unique" and "isoform". The files transcripts_isoform_cInDels.txt and transcripts_unique_cInDels.txt will look like this, but with tab instead of whitespaces:<br>
+The possibility for genes to have many transcripts/isoforms led to a higher number of cases for cInDel events. This is the reason for splitting a part of the output into "unique" (statistics on the gene level) and "isoform" (statistics on the transcript level). The files transcripts_isoform_cInDels.txt and transcripts_unique_cInDels.txt will look like this (TAB separated):<br>
 \#transcripts with X indels<br>
 \#distance_between_compensation_fs	X=2	X=3	X=4	X=5<br>
 1	30	0	0	0 <br>
@@ -35,7 +31,7 @@ The possibility for genes to have many transcripts/isoforms led to a higher numb
 5	26	0	0	0<br>
 6	35	3	0	0<br>
 [...]<br>
-The first two rows are a shortened description of the format. The first column is the distance_between_compensation_fs value. It is the maximal absolute distance between the the new CDS positions of all compensation InDels. A distance of 1 means all InDels are directly one after another while a distance of 2 means one unaffected base between the InDels. The "X=" values are the numbers of cInDels involved in the cInDel event. The data row:<br>
+The first two rows are a shortened description of the format. The first column is the distance_between_compensation_fs value. It is the maximal absolute distance between the the new CDS positions of all cInDels. A distance of 1 means all InDels are directly next to each other, while a distance of 2 means one unaffected base between the InDels. The "X=" values are the numbers of cInDels involved in the cInDel event. The data row:<br>
 6	35	3	0	0<br>
 indicates, that with a max distance of 6 between the cInDels there are 38 transcripts affected. The X=2 column means the 35 affected transcripts are having a cInDel set of two and there are 3 cases in which three cInDels together compensate the frameshift. In this case the distance is measured between the first and the last cInDel.<br>
 
@@ -62,5 +58,5 @@ The same information can be found inside transcripts_isoform_cInDels_TIDs_detail
 \#cInDel-event:\<Chr\>,\<Pos\>,\<CDS-Pos\>,\<frameshift-value\>;\<Chr\>,\<Pos\>,\<CDS-Pos\>,\<frameshift-value\> [...] <br>
 AT1G23250.2,1|79,2,Chr1,8255303,458,2;Chr1,8255229,537,1<br>
 AT1G27180.1,5|12,2,Chr1,9440149,285,1;Chr1,9440154,297,2|12,2,Chr1,9440161,309,1;Chr1,9440166,321,-1|1110,2,Chr1,9441673,861,-2;Chr1,9442871,1971,-1|5,2,Chr1,9443928,2867,1;Chr1,9443929,2872,-1|154,2,Chr1,9444900,3842,-2;Chr1,9445056,3996,-1<br>
-The second entry is a transcript with five different cInDel events, separated by "|". The first value, the \<max_bpr\> is the maximal distance from the first to the last InDel of this event. The second value is the number of involved InDels, followed by chromosome, position, CDS position and the frameshift-value. The insertion of one or two additional nucleotides are shown as 1 or 2, while the deletion of one or two nucleotides are shown as -1 and -2. 
+The second entry is a transcript with five different cInDel events, separated by "|". The first value, the \<max_bpr\> is the maximal distance from the first to the last InDel of this event. The second value is the number of involved InDels, followed by chromosome, position, CDS position and the frameshift value. The insertion of one or two additional nucleotides are shown as 1 or 2, respectively. The deletion of one or two nucleotides are shown as -1 and -2, respectively. 
 
