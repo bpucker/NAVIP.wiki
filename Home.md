@@ -2,17 +2,17 @@
 
 ## NAVIP has three existing modules
 
-1) VCF preprocessing,\
-2) the NAVIP main program,\
-3) and one simple first analysis of the created data.
+1) VCF preprocessing
+2) NAVIP main program
+3) simple first analysis (SFA) of the generated annotation
 
 
 You can choose the module with "--mode <module>".
-The module shortcuts are "pre","main" and "sfa".
+The module shortcuts are "pre","main", and "sfa".
 
 VCF preprocessing needs two more arguments:
 
- "--invcf <path_with_file>" and \
+"--invcf <path_with_file>" and
 "--outpath <path_to_folder>" 
 
 Please be aware, that no new folder will be created. 
