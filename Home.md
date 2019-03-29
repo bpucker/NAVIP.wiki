@@ -19,9 +19,9 @@ Please be aware that no new folder will be created thus the output folder needs 
 
 The NAVIP main program needs four arguments:
 
-"--invcf <path_with_file>",\
-"--ingff <path_with_file>",\
-"--infasta <path_with_file>" and\
+"--invcf <path_with_file>" \
+"--ingff <path_with_file>" \
+"--infasta <path_with_file>" \
 "--outpath <path_to_folder>"
 
 
@@ -33,7 +33,7 @@ The SFA module needs two arguments:
 "--outpath <path_to_folder>" \
 optional: \
 "--ecc" without any parameter. \
-"--format \<formats\>" with PNG,PDF,PS,EPS and SVG as possible formats. The default is PDF.
+"--format \<formats\>" with PNG,PDF,PS,EPS, and SVG as possible formats. The default is PDF.
 
 
 ## Examples
