@@ -33,7 +33,8 @@ The SFA module needs two arguments:
 "--outpath <path_to_folder>" \
 optional: \
 "--ecc" without any parameter. \
-"--format \<formats\>" with PNG,PDF,PS,EPS, and SVG as possible formats. The default is PDF.
+"--format \<formats\>" with PNG,PDF,PS,EPS, and SVG as possible formats. The default is PDF. \
+"--max_x_axis_bpr \<int\>" Default parameter is 100.
 
 
 ## Examples
