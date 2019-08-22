@@ -6,9 +6,9 @@ A cInDel event is the combination of two or more InDels, which compensate the fr
 
 
 ### Input
-This module can be started with navip.py through the --sfa option. It needs the VCF file produced by NAVIP to access the NAV1 information inside the INFO column. The out path to an existing folder will be used to place all output files in a single directory.
-The option --format defines which of the image formats (PNG, PDF, PS, EPS, or SVG) will be used. The string after --format will be handled like a comma separated list and generates an image file for each specified format.
-The option --ecc disables the modulo operation while searching for cIndels. Without the modulo operation in place the only cInDels found will be compensated through the opposite: insertions compensated by deletions and deletions compensated by insertions, respectively.
+This module can be started with navip.py through the --sfa option. It needs the VCF file produced by NAVIP to access the NAV1 information inside the INFO column. The out path to an existing folder will be used to place all output files in a single directory.\
+The option --format defines which of the image formats (PNG, PDF, PS, EPS, or SVG) will be used. The string after --format will be handled like a comma separated list and generates an image file for each specified format.\
+The option --ecc disables the modulo operation while searching for cIndels. Without the modulo operation in place the only cInDels found will be compensated through the opposite: insertions compensated by deletions and deletions compensated by insertions, respectively.\
 The option --max_x_axis_bpr is the parameter for the maximal X-axis label in the sfa-cInDel pictures. The complete data will still be in the files. This will improve the picture clarity.
 
 ### Output
